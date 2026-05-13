@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chove?</title>
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', calcular);
+        }
+
+        function calcular() {
+            let Temperatura = Number(document.getElementById('Temperatura').value);
+            let Umidade = Number(document.getElementById('Umidade').value);
+            let Vento = Number(document.getElementById('Vento').value);
+            let imagem = document.getElementById('resultado');
+
+            if (Temperatura > 28 && Vento < 15 && Umidade < 70) {
+                imagem.src = "piscina.png";
+                imagem.alt = "Piscina";
+            }
+            else if (Temperatura > 20 && Vento < 26 && Umidade < 80) {
+                imagem.src = "futebol.png";
+                imagem.alt = "Futebol";
+            }
+            else if (Temperatura > 18 && Vento < 25 && Umidade < 60) {
+                imagem.src = "pipa.png";
+                imagem.alt = "Pipa";
+            }
+            else if (Temperatura < 15 && Umidade > 85) {
+                imagem.src = "cinema.png";
+                imagem.alt = "Cinema";
+            }
+            else {
+                imagem.src = "";
+                imagem.alt = "Valores inválidos ou nenhuma atividade sugerida.";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Clima:</h1>
+    <label for="Temperatura">Temperatura:</label>
+    <input type="number" id="Temperatura"><br>
+    <label for="Umidade">Umidade em porcentagem:</label>
+    <input type="number" id="Umidade"><br>
+    <label for="Vento">Vento em km/h:</label>
+    <input type="number" id="Vento"><br>
+    <input type="button" value="Calcular" id="botao">
+    <p>
+        <img src="" alt="" id="resultado" width="300px">
+    </p>
+</body>
+
+</html>
